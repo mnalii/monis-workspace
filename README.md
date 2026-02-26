@@ -1,5 +1,7 @@
 # monis.rent — Workspace Builder
 
+**Live demo:** https://monis-workspace-sigma.vercel.app/
+
 An interactive workspace configurator for monis.rent, a Bali-based furniture rental service. Users browse desks, chairs, and accessories, see a live room preview, and proceed to checkout with a monthly price summary.
 
 ## Approach
