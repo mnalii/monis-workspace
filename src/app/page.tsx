@@ -1,65 +1,61 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import dynamic from 'next/dynamic';
+import Sidebar from '@/components/Sidebar';
+import PriceSummary from '@/components/PriceSummary';
+
+// Dynamically import RoomPreview (heavy canvas, skip SSR)
+const RoomPreview = dynamic(() => import('@/components/RoomPreview'), { ssr: false });
+
+export default function BuilderPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="flex flex-col h-screen overflow-hidden bg-[#FAFAF7]">
+      {/* ── Top Nav ────────────────────────────────────────── */}
+      <header className="flex-shrink-0 bg-white/80 backdrop-blur-sm border-b border-black/[0.06] z-30">
+        <div className="h-14 px-4 flex items-center justify-between max-w-[1600px] mx-auto">
+          <div className="flex items-center gap-2.5">
+            <span className="text-xl font-extrabold tracking-tight">
+              <span className="text-[#E07A3A]">monis</span>
+              <span className="text-gray-900">.rent</span>
+            </span>
+            <span className="hidden sm:inline-block text-[0.65rem] text-gray-500 font-semibold px-2 py-0.5 bg-stone-100 rounded-full uppercase tracking-wider">
+              Workspace Builder
+            </span>
+          </div>
+          <div className="hidden md:flex items-center gap-6 text-xs text-gray-500 font-medium">
+            <span className="flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-green-400 inline-block animate-pulse" />
+              Bali delivery available
+            </span>
+            <span>Free setup &amp; assembly</span>
+            <span>Cancel anytime</span>
+          </div>
+        </div>
+      </header>
+
+      {/* ── Desktop layout (≥ lg): 3 columns ──────────────── */}
+      <div className="hidden lg:grid flex-1 overflow-hidden" style={{ gridTemplateColumns: '272px 1fr 272px' }}>
+        <div className="p-3 overflow-hidden">
+          <Sidebar />
+        </div>
+        <div className="p-4 flex flex-col justify-center gap-2 overflow-hidden">
+          <RoomPreview />
+          <p className="text-center text-[0.6rem] text-gray-400 font-medium tracking-wide">
+            Items snap to their real position on the desk · Pick from the left panel
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="p-3 overflow-hidden">
+          <PriceSummary />
         </div>
-      </main>
+      </div>
+
+      {/* ── Mobile / tablet layout (< lg): stacked ─────────── */}
+      <div className="flex flex-col flex-1 overflow-y-auto gap-3 p-3 lg:hidden">
+        <RoomPreview />
+        <Sidebar />
+        <PriceSummary />
+        <div className="h-2" />
+      </div>
     </div>
   );
 }
