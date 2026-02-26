@@ -1,11 +1,13 @@
-'use client';
+"use client";
 
-import dynamic from 'next/dynamic';
-import Sidebar from '@/components/Sidebar';
-import PriceSummary from '@/components/PriceSummary';
+import dynamic from "next/dynamic";
+import Sidebar from "@/components/Sidebar";
+import PriceSummary from "@/components/PriceSummary";
 
 // Dynamically import RoomPreview (heavy canvas, skip SSR)
-const RoomPreview = dynamic(() => import('@/components/RoomPreview'), { ssr: false });
+const RoomPreview = dynamic(() => import("@/components/RoomPreview"), {
+  ssr: false,
+});
 
 export default function BuilderPage() {
   return (
@@ -34,14 +36,18 @@ export default function BuilderPage() {
       </header>
 
       {/* ── Desktop layout (≥ lg): 3 columns ──────────────── */}
-      <div className="hidden lg:grid flex-1 overflow-hidden" style={{ gridTemplateColumns: '272px 1fr 272px' }}>
+      <div
+        className="hidden lg:grid flex-1 overflow-hidden"
+        style={{ gridTemplateColumns: "272px 1fr 272px" }}
+      >
         <div className="p-3 overflow-hidden">
           <Sidebar />
         </div>
         <div className="p-4 flex flex-col justify-center gap-2 overflow-hidden">
           <RoomPreview />
           <p className="text-center text-[0.6rem] text-gray-400 font-medium tracking-wide">
-            Items snap to their real position on the desk · Pick from the left panel
+            Items snap to their real position on the desk · Pick from the left
+            panel
           </p>
         </div>
         <div className="p-3 overflow-hidden">

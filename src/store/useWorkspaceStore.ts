@@ -1,6 +1,6 @@
-import { create } from 'zustand';
-import { persist, createJSONStorage } from 'zustand/middleware';
-import { Product, SlotId, getProductById } from '@/data/products';
+import { create } from "zustand";
+import { persist, createJSONStorage } from "zustand/middleware";
+import { Product, SlotId, getProductById } from "@/data/products";
 
 export interface WorkspaceState {
   selectedDeskId: string | null;
@@ -52,7 +52,11 @@ export const useWorkspaceStore = create<WorkspaceState>()(
         }),
 
       clearWorkspace: () =>
-        set({ selectedDeskId: null, selectedChairId: null, accessorySlots: {} }),
+        set({
+          selectedDeskId: null,
+          selectedChairId: null,
+          accessorySlots: {},
+        }),
 
       monthlyTotal: () => {
         const { selectedDeskId, selectedChairId, accessorySlots } = get();
@@ -97,10 +101,10 @@ export const useWorkspaceStore = create<WorkspaceState>()(
       },
     }),
     {
-      name: 'monis-workspace-v1',
+      name: "monis-workspace-v1",
       storage: createJSONStorage(() => {
         // sessionStorage is unavailable during SSR; fall back gracefully
-        if (typeof window !== 'undefined') return sessionStorage;
+        if (typeof window !== "undefined") return sessionStorage;
         return {
           getItem: () => null,
           setItem: () => {},
@@ -112,6 +116,6 @@ export const useWorkspaceStore = create<WorkspaceState>()(
         selectedChairId: state.selectedChairId,
         accessorySlots: state.accessorySlots,
       }),
-    }
-  )
+    },
+  ),
 );

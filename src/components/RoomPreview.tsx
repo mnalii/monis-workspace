@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { AnimatePresence, motion } from 'framer-motion';
-import { useWorkspaceStore } from '@/store/useWorkspaceStore';
-import { getProductById } from '@/data/products';
-import ProductIllustration from '@/components/ProductIllustrations';
+import { AnimatePresence, motion } from "framer-motion";
+import { useWorkspaceStore } from "@/store/useWorkspaceStore";
+import { getProductById } from "@/data/products";
+import ProductIllustration from "@/components/ProductIllustrations";
 
 /* ─────────────────────────────────────────────────────────────
    SceneSlot — renders a product illustration or a dashed
@@ -19,7 +19,15 @@ interface SlotProps {
   hasShadow?: boolean;
 }
 
-function SceneSlot({ productId, label, icon, style, zIndex = 20, emptyClass = '', hasShadow = false }: SlotProps) {
+function SceneSlot({
+  productId,
+  label,
+  icon,
+  style,
+  zIndex = 20,
+  emptyClass = "",
+  hasShadow = false,
+}: SlotProps) {
   const product = productId ? getProductById(productId) : null;
   return (
     <div className="absolute" style={{ ...style, zIndex }}>
@@ -30,11 +38,18 @@ function SceneSlot({ productId, label, icon, style, zIndex = 20, emptyClass = ''
             initial={{ opacity: 0, scale: 0.72, y: 14 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.72, y: -10 }}
-            transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+            transition={{ type: "spring", stiffness: 380, damping: 28 }}
             className="w-full h-full"
-            style={hasShadow ? { filter: 'drop-shadow(0 8px 20px rgba(0,0,0,0.25))' } : undefined}
+            style={
+              hasShadow
+                ? { filter: "drop-shadow(0 8px 20px rgba(0,0,0,0.25))" }
+                : undefined
+            }
           >
-            <ProductIllustration productId={product.id} className="w-full h-full" />
+            <ProductIllustration
+              productId={product.id}
+              className="w-full h-full"
+            />
           </motion.div>
         ) : (
           <motion.div
@@ -63,8 +78,13 @@ function DeskScene({ deskId }: { deskId: string | null }) {
   // ── Empty / placeholder desk (greyed out) ──────────────────
   if (!deskId) {
     return (
-      <svg viewBox="0 0 860 280" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full"
-        style={{ filter: 'drop-shadow(0 8px 20px rgba(0,0,0,0.10))' }}>
+      <svg
+        viewBox="0 0 860 280"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="w-full h-full"
+        style={{ filter: "drop-shadow(0 8px 20px rgba(0,0,0,0.10))" }}
+      >
         <rect x="0" y="0" width="860" height="82" rx="10" fill="#EDE0CA" />
         <rect x="0" y="0" width="860" height="20" rx="10" fill="#F5EDDE" />
         <rect x="0" y="72" width="860" height="14" rx="4" fill="#C8BA9A" />
@@ -79,15 +99,29 @@ function DeskScene({ deskId }: { deskId: string | null }) {
   }
 
   // ── Mechanical Standing Desk (motorised column legs, no drawers) ──
-  if (deskId === 'desk-standing') {
+  if (deskId === "desk-standing") {
     return (
-      <svg viewBox="0 0 860 300" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full"
-        style={{ filter: 'drop-shadow(0 14px 36px rgba(0,0,0,0.22))' }}>
+      <svg
+        viewBox="0 0 860 300"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="w-full h-full"
+        style={{ filter: "drop-shadow(0 14px 36px rgba(0,0,0,0.22))" }}
+      >
         {/* Surface */}
         <rect x="0" y="0" width="860" height="78" rx="10" fill="#E8C98A" />
         <rect x="0" y="0" width="860" height="18" rx="10" fill="#FFF4D6" />
-        {[80,200,320,450,570,690,800].map(x => (
-          <line key={x} x1={x} y1="3" x2={x+18} y2="74" stroke="#C8A85A" strokeWidth="1.2" opacity="0.45" />
+        {[80, 200, 320, 450, 570, 690, 800].map((x) => (
+          <line
+            key={x}
+            x1={x}
+            y1="3"
+            x2={x + 18}
+            y2="74"
+            stroke="#C8A85A"
+            strokeWidth="1.2"
+            opacity="0.45"
+          />
         ))}
         <rect x="0" y="68" width="860" height="16" rx="4" fill="#C8A050" />
         {/* Column legs (motorised box style) */}
@@ -96,7 +130,15 @@ function DeskScene({ deskId }: { deskId: string | null }) {
         {/* Column keypad */}
         <rect x="28" y="128" width="44" height="30" rx="4" fill="#2A2A2A" />
         <rect x="32" y="131" width="14" height="10" rx="2" fill="#555" />
-        <rect x="50" y="131" width="14" height="10" rx="2" fill="#E07A3A" opacity="0.85" />
+        <rect
+          x="50"
+          y="131"
+          width="14"
+          height="10"
+          rx="2"
+          fill="#E07A3A"
+          opacity="0.85"
+        />
         <circle cx="38" cy="220" r="3" fill="#4ade80" opacity="0.9" />
         <circle cx="38" cy="210" r="3" fill="#4ade80" opacity="0.45" />
         {/* Right column */}
@@ -110,21 +152,51 @@ function DeskScene({ deskId }: { deskId: string | null }) {
         <rect x="778" y="282" width="64" height="14" rx="5" fill="#222" />
         {/* Cable management slot */}
         <rect x="390" y="74" width="80" height="14" rx="3" fill="#B89040" />
-        <rect x="400" y="77" width="60" height="8" rx="2" fill="#2D2D2D" opacity="0.4" />
+        <rect
+          x="400"
+          y="77"
+          width="60"
+          height="8"
+          rx="2"
+          fill="#2D2D2D"
+          opacity="0.4"
+        />
       </svg>
     );
   }
 
   // ── Studio / Minimal Desk (clean solid legs, no drawers) ──
-  if (deskId === 'desk-minimal') {
+  if (deskId === "desk-minimal") {
     return (
-      <svg viewBox="0 0 860 280" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full"
-        style={{ filter: 'drop-shadow(0 14px 36px rgba(0,0,0,0.18))' }}>
+      <svg
+        viewBox="0 0 860 280"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="w-full h-full"
+        style={{ filter: "drop-shadow(0 14px 36px rgba(0,0,0,0.18))" }}
+      >
         {/* Surface – lighter birch tone */}
         <rect x="0" y="0" width="860" height="80" rx="10" fill="#FAF3E0" />
-        <rect x="0" y="0" width="860" height="18" rx="10" fill="#FFFFFF" opacity="0.8" />
-        {[70,180,290,400,510,620,730].map(x => (
-          <line key={x} x1={x} y1="4" x2={x+16} y2="76" stroke="#D8C898" strokeWidth="1" opacity="0.4" />
+        <rect
+          x="0"
+          y="0"
+          width="860"
+          height="18"
+          rx="10"
+          fill="#FFFFFF"
+          opacity="0.8"
+        />
+        {[70, 180, 290, 400, 510, 620, 730].map((x) => (
+          <line
+            key={x}
+            x1={x}
+            y1="4"
+            x2={x + 16}
+            y2="76"
+            stroke="#D8C898"
+            strokeWidth="1"
+            opacity="0.4"
+          />
         ))}
         <rect x="0" y="70" width="860" height="18" rx="4" fill="#E0C880" />
         {/* Clean tapered legs */}
@@ -144,13 +216,27 @@ function DeskScene({ deskId }: { deskId: string | null }) {
 
   // ── Premium/Corner Desk (large L-shape with storage pedestal) ──
   return (
-    <svg viewBox="0 0 860 280" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full"
-      style={{ filter: 'drop-shadow(0 14px 36px rgba(0,0,0,0.22))' }}>
+    <svg
+      viewBox="0 0 860 280"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="w-full h-full"
+      style={{ filter: "drop-shadow(0 14px 36px rgba(0,0,0,0.22))" }}
+    >
       {/* Main surface – darker walnut */}
       <rect x="0" y="0" width="860" height="80" rx="10" fill="#C8935A" />
       <rect x="0" y="0" width="860" height="18" rx="10" fill="#E8B07A" />
-      {[60,160,260,360,460,560,660,760].map(x => (
-        <line key={x} x1={x} y1="3" x2={x+20} y2="77" stroke="#A87040" strokeWidth="1.5" opacity="0.35" />
+      {[60, 160, 260, 360, 460, 560, 660, 760].map((x) => (
+        <line
+          key={x}
+          x1={x}
+          y1="3"
+          x2={x + 20}
+          y2="77"
+          stroke="#A87040"
+          strokeWidth="1.5"
+          opacity="0.35"
+        />
       ))}
       <rect x="0" y="70" width="860" height="16" rx="4" fill="#A07038" />
       {/* Heavy storage pedestal left */}
@@ -179,7 +265,8 @@ function DeskScene({ deskId }: { deskId: string | null }) {
    Main RoomPreview
 ───────────────────────────────────────────────────────────── */
 export default function RoomPreview() {
-  const { selectedDeskId, selectedChairId, accessorySlots } = useWorkspaceStore();
+  const { selectedDeskId, selectedChairId, accessorySlots } =
+    useWorkspaceStore();
 
   const hasDesk = !!selectedDeskId;
   const hasMonitor = !!accessorySlots.monitor;
@@ -187,25 +274,49 @@ export default function RoomPreview() {
   return (
     <div className="w-full select-none rounded-2xl overflow-hidden shadow-2xl border border-black/[0.07]">
       {/* 16 : 9 scene stage */}
-      <div className="relative w-full" style={{ aspectRatio: '16 / 9' }}>
-
+      <div className="relative w-full" style={{ aspectRatio: "16 / 9" }}>
         {/* ── Background: wall + floor ───────────────────── */}
-        <div className="absolute inset-0"
-          style={{ background: 'linear-gradient(180deg,#FEF3E2 0%,#F5E6C8 54%,#D4AA70 55%,#C89558 100%)' }} />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg,#FEF3E2 0%,#F5E6C8 54%,#D4AA70 55%,#C89558 100%)",
+          }}
+        />
         {/* Subtle wall grid marks */}
-        {[14, 28, 42].map(y => (
-          <div key={y} className="absolute left-0 right-0"
-            style={{ top: `${y}%`, height: '1px', background: 'rgba(180,130,60,0.07)' }} />
+        {[14, 28, 42].map((y) => (
+          <div
+            key={y}
+            className="absolute left-0 right-0"
+            style={{
+              top: `${y}%`,
+              height: "1px",
+              background: "rgba(180,130,60,0.07)",
+            }}
+          />
         ))}
         {/* Floor shadow under desk */}
-        <div className="absolute pointer-events-none" style={{
-          left: '12%', width: '76%', bottom: '13%', height: '7%',
-          background: 'radial-gradient(ellipse,rgba(0,0,0,0.20) 0%,transparent 70%)',
-        }} />
+        <div
+          className="absolute pointer-events-none"
+          style={{
+            left: "12%",
+            width: "76%",
+            bottom: "13%",
+            height: "7%",
+            background:
+              "radial-gradient(ellipse,rgba(0,0,0,0.20) 0%,transparent 70%)",
+          }}
+        />
 
         {/* ── monis.rent badge ────────────────────────────── */}
-        <div className="absolute top-3 left-4 z-50 px-2.5 py-1 rounded-full text-[0.6rem] font-extrabold tracking-widest uppercase"
-          style={{ background: 'rgba(255,255,255,0.55)', backdropFilter: 'blur(8px)', color: '#B05A14' }}>
+        <div
+          className="absolute top-3 left-4 z-50 px-2.5 py-1 rounded-full text-[0.6rem] font-extrabold tracking-widest uppercase"
+          style={{
+            background: "rgba(255,255,255,0.55)",
+            backdropFilter: "blur(8px)",
+            color: "#B05A14",
+          }}
+        >
           monis.rent
         </div>
 
@@ -223,31 +334,38 @@ export default function RoomPreview() {
         {/* LAMP — back-right of desk */}
         <SceneSlot
           productId={hasDesk ? accessorySlots.lamp : null}
-          label="Add Lamp" icon="💡"
-          style={{ left: '67%', top: '9%', width: '15%', height: '38%' }}
-          zIndex={22} hasShadow
+          label="Add Lamp"
+          icon="💡"
+          style={{ left: "67%", top: "9%", width: "15%", height: "38%" }}
+          zIndex={22}
+          hasShadow
         />
         {/* PLANT — far-left corner of the desk, pot bottom aligned to desk surface */}
         <SceneSlot
           productId={hasDesk ? accessorySlots.plant : null}
-          label="Add Plant" icon="🪴"
-          style={{ left: '17%', top: '14%', width: '16%', height: '32%' }}
-          zIndex={22} hasShadow
+          label="Add Plant"
+          icon="🪴"
+          style={{ left: "17%", top: "14%", width: "16%", height: "32%" }}
+          zIndex={22}
+          hasShadow
         />
         {/* MONITOR — back-center of desk */}
         <SceneSlot
           productId={hasDesk ? accessorySlots.monitor : null}
-          label="Add Monitor" icon="🖥️"
-          style={{ left: '30%', top: '5%', width: '32%', height: '45%' }}
-          zIndex={22} hasShadow
+          label="Add Monitor"
+          icon="🖥️"
+          style={{ left: "30%", top: "5%", width: "32%", height: "45%" }}
+          zIndex={22}
+          hasShadow
         />
 
         {/* WEBCAM — tiny, perched on top of the monitor */}
         {hasMonitor && (
           <SceneSlot
             productId={accessorySlots.webcam}
-            label="Webcam" icon="📷"
-            style={{ left: '38%', top: '3%', width: '12%', height: '9%' }}
+            label="Webcam"
+            icon="📷"
+            style={{ left: "38%", top: "3%", width: "12%", height: "9%" }}
             zIndex={24}
           />
         )}
@@ -261,13 +379,19 @@ export default function RoomPreview() {
         {/* Desk SVG — unique shape per selected product, animates on swap */}
         <AnimatePresence mode="wait">
           <motion.div
-            key={selectedDeskId ?? 'empty-desk'}
+            key={selectedDeskId ?? "empty-desk"}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
-            transition={{ type: 'spring', stiffness: 340, damping: 30 }}
+            transition={{ type: "spring", stiffness: 340, damping: 30 }}
             className="absolute"
-            style={{ left: '5%', top: '44%', width: '90%', height: '40%', zIndex: 12 }}
+            style={{
+              left: "5%",
+              top: "44%",
+              width: "90%",
+              height: "40%",
+              zIndex: 12,
+            }}
           >
             <DeskScene deskId={selectedDeskId} />
           </motion.div>
@@ -276,9 +400,19 @@ export default function RoomPreview() {
         {/* "Pick a desk" prompt when empty */}
         <AnimatePresence>
           {!hasDesk && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
               className="absolute pointer-events-none flex items-center justify-center"
-              style={{ left: '18%', top: '49%', width: '64%', height: '11%', zIndex: 13 }}>
+              style={{
+                left: "18%",
+                top: "49%",
+                width: "64%",
+                height: "11%",
+                zIndex: 13,
+              }}
+            >
               <p className="text-[0.58rem] font-bold text-amber-900/35 uppercase tracking-widest text-center">
                 ← Choose a desk to get started
               </p>
@@ -289,9 +423,11 @@ export default function RoomPreview() {
         {/* KEYBOARD — flat on the desk surface */}
         <SceneSlot
           productId={hasDesk ? accessorySlots.keyboard : null}
-          label="Add Keyboard" icon="⌨️"
-          style={{ left: '35%', top: '44%', width: '44%', height: '13%' }}
-          zIndex={23} emptyClass="rounded-lg"
+          label="Add Keyboard"
+          icon="⌨️"
+          style={{ left: "35%", top: "44%", width: "44%", height: "13%" }}
+          zIndex={23}
+          emptyClass="rounded-lg"
         />
 
         {/*
@@ -302,27 +438,36 @@ export default function RoomPreview() {
         */}
         <SceneSlot
           productId={selectedChairId}
-          label="Add Chair" icon="🪑"
-          style={{ left: '43%', top: '56%', width: '30%', height: '43%' }}
-          zIndex={30} hasShadow
+          label="Add Chair"
+          icon="🪑"
+          style={{ left: "43%", top: "56%", width: "30%", height: "43%" }}
+          zIndex={30}
+          hasShadow
         />
 
         {/* Global welcome hint when nothing is chosen yet */}
         <AnimatePresence>
           {!hasDesk && !selectedChairId && (
             <motion.div
-              initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 6 }}
               transition={{ delay: 0.3 }}
               className="absolute inset-x-0 flex justify-center pointer-events-none"
-              style={{ bottom: '4%', zIndex: 40 }}>
-              <div className="px-5 py-2 rounded-full text-[0.65rem] font-semibold text-amber-900/55"
-                style={{ background: 'rgba(255,255,255,0.72)', backdropFilter: 'blur(8px)' }}>
+              style={{ bottom: "4%", zIndex: 40 }}
+            >
+              <div
+                className="px-5 py-2 rounded-full text-[0.65rem] font-semibold text-amber-900/55"
+                style={{
+                  background: "rgba(255,255,255,0.72)",
+                  backdropFilter: "blur(8px)",
+                }}
+              >
                 Your dream setup starts here — browse the catalog 👈
               </div>
             </motion.div>
           )}
         </AnimatePresence>
-
       </div>
     </div>
   );

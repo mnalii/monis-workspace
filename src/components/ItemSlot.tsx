@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { AnimatePresence, motion } from 'framer-motion';
-import { Product } from '@/data/products';
-import ProductIllustration from '@/components/ProductIllustrations';
+import { AnimatePresence, motion } from "framer-motion";
+import { Product } from "@/data/products";
+import ProductIllustration from "@/components/ProductIllustrations";
 
 interface ItemSlotProps {
   product: Product | null | undefined;
@@ -20,13 +20,16 @@ export default function ItemSlot({ product, label, icon }: ItemSlotProps) {
             initial={{ opacity: 0, scale: 0.82, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.82, y: -6 }}
-            transition={{ type: 'spring', stiffness: 380, damping: 26 }}
+            transition={{ type: "spring", stiffness: 380, damping: 26 }}
             className="flex-1 flex flex-col min-h-0"
           >
             {/* Illustration card */}
             <div className="flex-1 relative rounded-xl overflow-hidden bg-gradient-to-br from-amber-50 to-stone-100 shadow-[0_4px_16px_rgba(0,0,0,0.10)] border border-black/[0.06] min-h-0 flex flex-col">
               <div className="flex-1 p-2 min-h-0">
-                <ProductIllustration productId={product.id} className="w-full h-full" />
+                <ProductIllustration
+                  productId={product.id}
+                  className="w-full h-full"
+                />
               </div>
               {/* Bottom name strip */}
               <div className="flex-shrink-0 bg-black/[0.45] backdrop-blur-sm px-2 py-1.5">

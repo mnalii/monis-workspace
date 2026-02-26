@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  --brand-orange: #E07A3A;
-  --brand-orange-dark: #D06A2A;
-  --brand-cream: #FAFAF7;
-  --brand-charcoal: #1A1A1A;
+  --brand-orange: #e07a3a;
+  --brand-orange-dark: #d06a2a;
+  --brand-cream: #fafaf7;
+  --brand-charcoal: #1a1a1a;
 }
 
 * {

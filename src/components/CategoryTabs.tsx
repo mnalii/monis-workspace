@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import { motion } from 'framer-motion';
+import { motion } from "framer-motion";
 
-export type Tab = 'desk' | 'chair' | 'accessory';
+export type Tab = "desk" | "chair" | "accessory";
 
 const TABS: { id: Tab; label: string; icon: string }[] = [
-  { id: 'desk', label: 'Desks', icon: '🪑' },
-  { id: 'chair', label: 'Chairs', icon: '🛋️' },
-  { id: 'accessory', label: 'Add-ons', icon: '✨' },
+  { id: "desk", label: "Desks", icon: "🪑" },
+  { id: "chair", label: "Chairs", icon: "🛋️" },
+  { id: "accessory", label: "Add-ons", icon: "✨" },
 ];
 
 interface CategoryTabsProps {
@@ -23,13 +23,13 @@ export default function CategoryTabs({ active, onChange }: CategoryTabsProps) {
           key={tab.id}
           onClick={() => onChange(tab.id)}
           className="relative flex-1 py-2 text-xs font-semibold rounded-lg transition-colors duration-150 focus:outline-none"
-          style={{ color: active === tab.id ? '#1A1A1A' : '#6B6B6B' }}
+          style={{ color: active === tab.id ? "#1A1A1A" : "#6B6B6B" }}
         >
           {active === tab.id && (
             <motion.div
               layoutId="tab-indicator"
               className="absolute inset-0 rounded-lg bg-white shadow-sm"
-              transition={{ type: 'spring', stiffness: 500, damping: 36 }}
+              transition={{ type: "spring", stiffness: 500, damping: 36 }}
             />
           )}
           <span className="relative z-10 flex items-center justify-center gap-1 whitespace-nowrap">
